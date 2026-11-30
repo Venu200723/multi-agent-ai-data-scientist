@@ -2,7 +2,7 @@
 
 A multi-agent machine learning system that takes a tabular dataset, cleans and profiles it, engineers features, trains and ranks several models, explains the winner with SHAP, writes a report, and answers questions about the data.
 
-**Takshashila University** · Department of Artificial Intelligence and Data Science · Team 2 · Mini Project-I (`U23CE3P34`) · Guide: **Dr. P.C. Sridevi**
+**Takshashila University** · Department of Artificial Intelligence and Data Science · Team 2 · Mini Project-I (`U23CE3P34`) · Guide: **Dr.  Sridevi PC**
 
 [Project site](https://venu200723.github.io/multi-agent-ai-data-scientist/) · [Live app (Streamlit)](https://multi-agent-ai-data-scientist.streamlit.app)
 
@@ -169,7 +169,7 @@ experiments/           Stand-alone experiment and diagram scripts
 | V.V.N.S. Manikanta Saketh | TU6241103111161 |
 | Katakam Dinesh Reddy | TU6241103111069 |
 
-**Guide:** Dr. P.C. Sridevi · Takshashila University · B.Tech. AI & Data Science (Team 2)
+**Guide:** Dr. Sridevi PC· Takshashila University · B.Tech. AI & Data Science (Team 2)
 
 ## License
 
