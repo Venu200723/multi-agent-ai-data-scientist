@@ -56,7 +56,8 @@ def _run(job_id: str, req: RunRequest):
         JOBS[job_id].update(status="DONE", best=ctx["best_name"],
                             report=ctx["report"]["report_path"])
     except Exception as exc:
-        JOBS[job_id].update(status="FAILED", error=str(exc))
+        JOBS[job_id].update(status="FAILED",
+                            error=getattr(exc, "user_message", str(exc)))
 
 
 @app.post("/pipeline/run")
@@ -93,8 +94,11 @@ def predict(req: PredictRequest, job_id: str):
         if col not in X:
             X[col] = None                       # imputer fills missing fields
     X = X[meta["features"]]
-    out = {"model": meta["model"], "version": version,
-           "predictions": model.predict(X).tolist()}
+    preds = model.predict(X).tolist()
+    classes = meta.get("label_classes")
+    if classes:                                 # decode 0..k-1 back to labels
+        preds = [classes[int(p)] for p in preds]
+    out = {"model": meta["model"], "version": version, "predictions": preds}
     if hasattr(model, "predict_proba"):
         out["probabilities"] = model.predict_proba(X)[:, 1].round(4).tolist()
     return out

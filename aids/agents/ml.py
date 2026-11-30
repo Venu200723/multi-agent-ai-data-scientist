@@ -17,6 +17,9 @@ from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 from xgboost import XGBClassifier, XGBRegressor
 from ..core.agent import BaseAgent
+from ..core.dtypes import DataError
+
+LARGE = 20_000           # training rows above which slow models are trimmed
 
 SEED = 42
 CLASSIFIERS = {
@@ -52,46 +55,83 @@ SEARCH_SPACE = {
 class MLAgent(BaseAgent):
     name = "ml"
 
-    def evaluate(self, pipe, Xte, yte, clf):
+    def evaluate(self, pipe, Xte, yte, clf, binary=True):
         pred = pipe.predict(Xte)
         if clf:
-            prob = pipe.predict_proba(Xte)[:, 1]
-            return {"accuracy": accuracy_score(yte, pred),
-                    "precision": precision_score(yte, pred),
-                    "recall": recall_score(yte, pred),
-                    "f1": f1_score(yte, pred), "roc_auc": roc_auc_score(yte, prob)}
+            avg = "binary" if binary else "weighted"
+            out = {"accuracy": accuracy_score(yte, pred),
+                   "precision": precision_score(yte, pred, average=avg, zero_division=0),
+                   "recall": recall_score(yte, pred, average=avg, zero_division=0),
+                   "f1": f1_score(yte, pred, average=avg, zero_division=0)}
+            try:
+                prob = pipe.predict_proba(Xte)
+                out["roc_auc"] = (roc_auc_score(yte, prob[:, 1]) if binary else
+                                  roc_auc_score(yte, prob, multi_class="ovr",
+                                                average="weighted",
+                                                labels=pipe.classes_))
+            except ValueError:                   # a class missing from the test split
+                out["roc_auc"] = float("nan")
+            return out
         return {"mae": mean_absolute_error(yte, pred),
                 "rmse": mean_squared_error(yte, pred) ** 0.5, "r2": r2_score(yte, pred)}
 
     def act(self, msg):
         c = self.ctx
         clf = c["problem_type"] == "classification"
-        models = CLASSIFIERS if clf else REGRESSORS
-        cv = (StratifiedKFold(5, shuffle=True, random_state=SEED) if clf
+        models = dict(CLASSIFIERS if clf else REGRESSORS)
+        Xtr, ytr = c["X_train"], c["y_train"]
+        if Xtr.shape[1] == 0:
+            raise DataError("There are no input columns to train on.")
+        binary = (not clf) or ytr.nunique() <= 2
+        large = len(Xtr) > LARGE
+        if large:                                # keep the web app responsive
+            models.pop("Support Vector Machine", None)     # O(n^2) memory / time
+        stratified = clf and ytr.value_counts().min() >= 5
+        cv = (StratifiedKFold(5, shuffle=True, random_state=SEED) if stratified
               else KFold(5, shuffle=True, random_state=SEED))
-        scoring = "f1" if clf else "r2"
-        rows, fitted = [], {}
+        scoring = ("f1" if binary else "f1_weighted") if clf else "r2"
+        metric = "f1" if clf else "r2"
+        rows, fitted, errors = [], {}, {}
         for name, model in models.items():
-            pipe = Pipeline([("pre", clone(c["preprocessor"])), ("m", clone(model))])
-            if c["options"].get("tune") and name in SEARCH_SPACE:
-                n_iter = c["options"].get("tune_iter", 15)
-                pipe = RandomizedSearchCV(pipe, SEARCH_SPACE[name], n_iter=n_iter, cv=cv,
-                                          scoring=scoring, random_state=SEED,
-                                          n_jobs=-1).fit(c["X_train"], c["y_train"])
-                pipe = pipe.best_estimator_
-            scores = cross_val_score(pipe, c["X_train"], c["y_train"], cv=cv,
-                                     scoring=scoring)
-            t0 = time.perf_counter()
-            pipe.fit(c["X_train"], c["y_train"])
-            row = {"model": name, f"cv_{scoring}": scores.mean(),
-                   "cv_std": scores.std(), "fit_seconds": time.perf_counter() - t0}
-            row.update(self.evaluate(pipe, c["X_test"], c["y_test"], clf))
+            model = clone(model)
+            if large and name == "Random Forest":
+                model.set_params(n_estimators=100, n_jobs=-1)
+            pipe = Pipeline([("pre", clone(c["preprocessor"])), ("m", model)])
+            try:
+                row, pipe = self._train_one(name, pipe, c, cv, scoring, metric, clf,
+                                            binary)
+            except Exception as exc:             # noqa: BLE001 - keep other models
+                self.logger.warning("%s failed: %s", name, exc)
+                errors[name] = f"{type(exc).__name__}: {str(exc).splitlines()[0][:200]}"
+                continue
             rows.append(row); fitted[name] = pipe
+        if not rows:
+            first = next(iter(errors.values()), "unknown error")
+            raise DataError("None of the models could be trained on this dataset. "
+                            f"First error: {first}")
+        scoring = metric
         board = (pd.DataFrame(rows).sort_values(f"cv_{scoring}", ascending=False)
                  .reset_index(drop=True))
         best = board.loc[0, "model"]
         c.update(models=fitted, best_model=fitted[best], best_name=best,
-                 leaderboard=board)
+                 leaderboard=board, model_errors=errors)
         return {"best_model": best, "selection_metric": f"cv_{scoring}",
                 "best_score": float(board.loc[0, f"cv_{scoring}"]),
+                "skipped_models": errors,
                 "leaderboard": board.round(4).to_dict("records")}
+
+    def _train_one(self, name, pipe, c, cv, scoring, metric, clf, binary):
+        if c["options"].get("tune") and name in SEARCH_SPACE:
+            n_iter = c["options"].get("tune_iter", 15)
+            pipe = RandomizedSearchCV(pipe, SEARCH_SPACE[name], n_iter=n_iter, cv=cv,
+                                      scoring=scoring, random_state=SEED,
+                                      n_jobs=-1).fit(c["X_train"], c["y_train"])
+            pipe = pipe.best_estimator_
+        scores = cross_val_score(pipe, c["X_train"], c["y_train"], cv=cv,
+                                 scoring=scoring, error_score="raise")
+        t0 = time.perf_counter()
+        pipe.fit(c["X_train"], c["y_train"])
+        row = {"model": name, f"cv_{metric}": scores.mean(),
+               "cv_std": scores.std(), "fit_seconds": time.perf_counter() - t0}
+        row.update(self.evaluate(pipe, c["X_test"], c["y_test"], clf, binary))
+        return row, pipe

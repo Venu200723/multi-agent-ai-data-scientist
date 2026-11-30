@@ -22,7 +22,10 @@ class DeploymentAgent(BaseAgent):
                 "indicators": c.get("indicators", []),
                 "recipes": c["options"].get("recipes", []),
                 "log_cols": c.get("log_cols", []),
-                "metrics": c["leaderboard"].iloc[0].drop("model").round(4).to_dict(),
+                "type_plan": c.get("type_plan", {}),
+                "label_classes": c.get("label_classes"),
+                "metrics": {k: round(float(v), 4) for k, v in
+                            c["leaderboard"].iloc[0].drop("model").items()},
                 "created": datetime.now().isoformat(timespec="seconds")}
         (reg / f"model_{version}.json").write_text(json.dumps(meta, indent=2))
         (reg / "latest.txt").write_text(version)

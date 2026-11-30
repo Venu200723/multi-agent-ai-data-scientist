@@ -45,7 +45,7 @@ class BaseAgent:
         raise NotImplementedError
 
     def handle(self, msg: Message) -> Message:
-        error = "unknown error"
+        error, last_exc = "unknown error", None
         for attempt in range(1, self.max_retries + 2):
             start = time.perf_counter()
             try:
@@ -55,7 +55,10 @@ class BaseAgent:
                 self.logger.info("%s finished in %.2fs", msg.task, secs)
                 return Message(self.name, msg.sender, msg.task, result, "OK")
             except Exception as exc:                          # noqa: BLE001
-                error = f"{type(exc).__name__}: {exc}"
+                error, last_exc = f"{type(exc).__name__}: {exc}", exc
                 self.logger.warning("attempt %d failed: %s", attempt, exc)
                 self.ctx.log(self.name, "error", task=msg.task, error=str(exc))
-        return Message(self.name, msg.sender, msg.task, {"error": error}, "FAILED")
+                if isinstance(exc, ValueError):  # bad data: retrying gives the same result
+                    break
+        return Message(self.name, msg.sender, msg.task,
+                       {"error": error, "exception": last_exc}, "FAILED")

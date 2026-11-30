@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
+from aids.agents.ingestion import read_csv_robust
 from aids.core.orchestrator import Orchestrator
 from run_demo import RECIPES
 
@@ -73,6 +74,18 @@ def run_pipeline(
     return orch, ctx
 
 
+def friendly_error(exc: Exception) -> Tuple[str, str]:
+    """(plain-language message, short technical detail) for a failed run."""
+    message = getattr(exc, "user_message", None)
+    detail = getattr(exc, "detail", None) or f"{type(exc).__name__}: {exc}"
+    detail = detail.split("Below are more details")[0].strip()[:1500]
+    if not message:
+        message = ("The pipeline could not finish on this dataset. Check that the "
+                   "file is a valid CSV and that the target column is the value "
+                   "you want to predict.")
+    return message, detail
+
+
 def _importance_chart(importance: Dict[str, float]):
     if not importance:
         return None
@@ -127,13 +140,13 @@ def main():
         if source_mode == "Bundled demo":
             demo_name = st.selectbox("Demo dataset", list(DEMO_DATASETS))
             demo = DEMO_DATASETS[demo_name]
-            preview = pd.read_csv(demo["path"])
+            preview = read_csv_robust(demo["path"])
             default_target = demo["target"]
             source_path = str(demo["path"])
             recipes = demo["recipes"]
         else:
             uploaded = st.file_uploader("CSV file", type=["csv"])
-            preview = pd.read_csv(uploaded) if uploaded is not None else None
+            preview = read_csv_robust(uploaded) if uploaded is not None else None
             default_target = None
             source_path = None
             recipes = []
@@ -180,7 +193,7 @@ def main():
                     max_improve_loops=loops,
                 )
             except Exception as exc:  # noqa: BLE001
-                st.session_state.error = f"{type(exc).__name__}: {exc}"
+                st.session_state.error = friendly_error(exc)
                 st.session_state.orch = None
                 st.session_state.ctx = None
             else:
@@ -190,7 +203,11 @@ def main():
                 st.session_state.error = None
 
     if st.session_state.error:
-        st.error(st.session_state.error)
+        message, detail = st.session_state.error
+        st.error(message)
+        if detail:
+            with st.expander("Technical details"):
+                st.code(detail, language=None)
 
     ctx = st.session_state.ctx
     orch = st.session_state.orch

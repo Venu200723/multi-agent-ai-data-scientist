@@ -23,8 +23,14 @@ class ExplainabilityAgent(BaseAgent):
         pre, model = pipe.named_steps["pre"], pipe.named_steps["m"]
         names = [n.split("__", 1)[1] for n in pre.get_feature_names_out()]
         dense = lambda a: a.toarray() if hasattr(a, "toarray") else a
-        Xbg = dense(pre.transform(c["X_train"]))
-        Xte = dense(pre.transform(c["X_test"]))
+        Xbg = dense(pre.transform(c["X_train"].sample(min(len(c["X_train"]), 1000),
+                                                      random_state=0)))
+        kernel = not (hasattr(model, "feature_importances_") or hasattr(model, "coef_"))
+        n_explain = 25 if kernel else 500        # SHAP cost grows with rows explained
+        Xte_df = c["X_test"].iloc[:n_explain]
+        Xte = dense(pre.transform(Xte_df))
+        if kernel:
+            Xbg = Xbg[:200]
         values = self.explainer_for(model, Xbg).shap_values(Xte)
         if isinstance(values, list):            # some explainers return per class
             values = values[1]
@@ -38,7 +44,7 @@ class ExplainabilityAgent(BaseAgent):
         for i in range(min(3, len(Xte))):
             top = pd.Series(values[i], index=names).sort_values(key=abs,
                                                                 ascending=False)[:3]
-            local.append({"row": int(c["X_test"].index[i]),
+            local.append({"row": int(Xte_df.index[i]),
                           "reasons": [f"{k} ({v:+.3f})" for k, v in top.items()]})
         return {"global_importance": importance.head(10).round(4).to_dict(),
                 "local_explanations": local}

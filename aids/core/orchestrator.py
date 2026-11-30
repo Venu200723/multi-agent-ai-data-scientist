@@ -2,6 +2,7 @@
 from __future__ import annotations
 from typing import Dict, List
 from .agent import BaseAgent, Message, SharedContext
+from .dtypes import DataError
 from ..agents.ingestion import IngestionAgent
 from ..agents.cleaning import CleaningAgent
 from ..agents.eda import EDAAgent
@@ -41,6 +42,30 @@ def topological_order(graph: Dict[str, tuple]) -> List[str]:
     return order
 
 
+STAGE_NAMES = {"ingest": "loading the data", "clean": "cleaning the data",
+               "eda": "exploring the data", "features": "preparing the features",
+               "train": "training the models", "explain": "explaining the model",
+               "report": "writing the report", "deploy": "saving the model"}
+
+
+class PipelineError(RuntimeError):
+    """A failed pipeline stage, with a plain-language ``user_message`` for the UI
+    and the technical ``detail`` for logs."""
+
+    def __init__(self, stage: str, detail: str, exc: Exception | None = None):
+        self.stage, self.detail, self.exc = stage, detail, exc
+        where = STAGE_NAMES.get(stage, stage)
+        if isinstance(exc, DataError):
+            self.user_message = f"Problem while {where}: {exc}"
+        else:
+            self.user_message = (
+                f"Something went wrong while {where}. This usually means the "
+                "dataset has a format the agents could not handle (for example a "
+                "target column with very few values, or columns that are mostly "
+                "empty). Try another target column or check the CSV.")
+        super().__init__(f"{stage} failed: {detail}")
+
+
 class Orchestrator(BaseAgent):
     name = "orchestrator"
 
@@ -56,7 +81,8 @@ class Orchestrator(BaseAgent):
         for task in topological_order(PIPELINE):
             reply = self.agents[task].handle(Message(self.name, task, task))
             if reply.status == "FAILED":
-                raise RuntimeError(f"{task} failed: {reply.payload['error']}")
+                raise PipelineError(task, reply.payload["error"],
+                                    reply.payload.get("exception"))
             self.ctx[task] = reply.payload
             if task == "train":
                 self._improve_if_needed()
@@ -75,8 +101,11 @@ class Orchestrator(BaseAgent):
             self.logger.info("best %.3f < target %.3f -> tuning (loop %d)",
                              best, self.target, loop + 1)
             self.ctx["options"].update(tune=True, tune_iter=15 * (loop + 1))
-            self.ctx["train"] = self.agents["train"].handle(
-                Message(self.name, "train", "train")).payload
+            reply = self.agents["train"].handle(Message(self.name, "train", "train"))
+            if reply.status == "FAILED":         # keep the first-pass models
+                self.logger.warning("tuning loop failed: %s", reply.payload["error"])
+                break
+            self.ctx["train"] = reply.payload
         history.append({"loop": self.loops, "model": self.ctx["best_name"],
                         "score": round(self.ctx["train"]["best_score"], 4)})
 

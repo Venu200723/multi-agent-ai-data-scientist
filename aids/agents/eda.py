@@ -15,7 +15,12 @@ class EDAAgent(BaseAgent):
         out.mkdir(parents=True, exist_ok=True)
         num = df.select_dtypes("number")
         summary = num.describe().T.round(3)
-        corr = num.corr()[target].drop(target).sort_values(key=abs, ascending=False)
+        if target in num and num.shape[1] > 1:
+            corr = (num.corr()[target].drop(target).dropna()
+                    .sort_values(key=abs, ascending=False))
+        else:
+            import pandas as pd
+            corr = pd.Series(dtype=float)
         charts = []
         for col in corr.index[:4]:
             fig, ax = plt.subplots(figsize=(4, 3))
@@ -25,8 +30,10 @@ class EDAAgent(BaseAgent):
             fig.savefig(path, dpi=120, bbox_inches="tight"); plt.close(fig)
             charts.append(str(path))
         insights = []
+        binary = df[target].nunique() == 2
         for col in df.select_dtypes(exclude="number").columns:
-            if df[col].nunique() <= 10 and self.ctx["problem_type"] == "classification":
+            if (df[col].nunique() <= 10 and binary
+                    and self.ctx["problem_type"] == "classification"):
                 rate = df.groupby(col)[target].mean().sort_values()
                 insights.append(f"{target} rate is highest for {col}={rate.index[-1]} "
                                 f"({rate.iloc[-1]:.1%}) and lowest for "
