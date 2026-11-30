@@ -1,0 +1,215 @@
+{
+ "rows": [
+  [
+   "How many rows are there?",
+   "count",
+   "count",
+   true,
+   "The cleaned dataset has 891 rows and 11 columns."
+  ],
+  [
+   "how many passengers travelled",
+   "count",
+   "count",
+   true,
+   "The cleaned dataset has 891 rows and 11 columns."
+  ],
+  [
+   "How many records does the file have",
+   "count",
+   "count",
+   true,
+   "The cleaned dataset has 891 rows and 11 columns."
+  ],
+  [
+   "Which columns have missing values?",
+   "missing",
+   "missing",
+   true,
+   "Missing values in the raw data: Age=177, Cabin=687, Embarked=2"
+  ],
+  [
+   "show missing data",
+   "missing",
+   "missing",
+   true,
+   "Missing values in the raw data: Age=177, Cabin=687, Embarked=2"
+  ],
+  [
+   "Is anything missing in age?",
+   "missing",
+   "missing",
+   true,
+   "Missing values in the raw data: Age=177, Cabin=687, Embarked=2"
+  ],
+  [
+   "What is the survived rate by sex",
+   "rate_by",
+   "rate_by",
+   true,
+   "Mean of Survived by Sex: female: 74.2%, male: 18.9%"
+  ],
+  [
+   "survived rate by pclass",
+   "rate_by",
+   "rate_by",
+   true,
+   "Mean of Survived by Pclass: 1: 63.0%, 2: 47.3%, 3: 24.2%"
+  ],
+  [
+   "Give me the survived rate by embarked",
+   "rate_by",
+   "rate_by",
+   true,
+   "Mean of Survived by Embarked: C: 55.4%, Q: 39.0%, S: 33.9%"
+  ],
+  [
+   "average of fare by pclass",
+   "group_mean",
+   "group_mean",
+   true,
+   "Mean of Fare by Pclass: 1: 84.155, 2: 20.662, 3: 13.676"
+  ],
+  [
+   "mean of age by sex",
+   "group_mean",
+   "group_mean",
+   true,
+   "Mean of Age by Sex: female: 27.93, male: 30.141"
+  ],
+  [
+   "What is the average of age by pclass?",
+   "group_mean",
+   "group_mean",
+   true,
+   "Mean of Age by Pclass: 1: 36.812, 2: 29.765, 3: 25.933"
+  ],
+  [
+   "rate of survived by title",
+   "group_mean",
+   "error",
+   false,
+   "KeyError: \"no column like 'title'\""
+  ],
+  [
+   "Which model is best?",
+   "best_model",
+   "best_model",
+   true,
+   "The best model is Random Forest with cross-validated score 0.777 and t"
+  ],
+  [
+   "which model should I deploy",
+   "best_model",
+   "best_model",
+   true,
+   "The best model is Random Forest with cross-validated score 0.777 and t"
+  ],
+  [
+   "Tell me the best model",
+   "best_model",
+   "best_model",
+   true,
+   "The best model is Random Forest with cross-validated score 0.777 and t"
+  ],
+  [
+   "What are the important features?",
+   "importance",
+   "importance",
+   true,
+   "The strongest drivers of the prediction are Title_Mr, Sex_male, Sex_fe"
+  ],
+  [
+   "Why did passengers survive?",
+   "importance",
+   "importance",
+   true,
+   "The strongest drivers of the prediction are Title_Mr, Sex_male, Sex_fe"
+  ],
+  [
+   "What drives survival?",
+   "importance",
+   "llm",
+   false,
+   "I could not map that question to an analysis yet."
+  ],
+  [
+   "Which factors are most influential?",
+   "importance",
+   "importance",
+   true,
+   "The strongest drivers of the prediction are Title_Mr, Sex_male, Sex_fe"
+  ],
+  [
+   "Show correlation with the target",
+   "correlation",
+   "correlation",
+   true,
+   "Top correlations with the target: {\"Pclass\": -0.338, \"HasCabin\": 0.317"
+  ],
+  [
+   "what correlates with survival",
+   "correlation",
+   "correlation",
+   true,
+   "Top correlations with the target: {\"Pclass\": -0.338, \"HasCabin\": 0.317"
+  ],
+  [
+   "How are the features correlated?",
+   "correlation",
+   "correlation",
+   true,
+   "Top correlations with the target: {\"Pclass\": -0.338, \"HasCabin\": 0.317"
+  ],
+  [
+   "Plot a pie chart of ticket prices",
+   "llm",
+   "llm",
+   true,
+   "I could not map that question to an analysis yet."
+  ],
+  [
+   "Compare survival of children and adults",
+   "llm",
+   "llm",
+   true,
+   "I could not map that question to an analysis yet."
+  ],
+  [
+   "What is the median fare for women in first class?",
+   "llm",
+   "llm",
+   true,
+   "I could not map that question to an analysis yet."
+  ],
+  [
+   "Average fare per family size",
+   "llm",
+   "llm",
+   true,
+   "I could not map that question to an analysis yet."
+  ],
+  [
+   "survival percentage by gender",
+   "rate_by",
+   "llm",
+   false,
+   "I could not map that question to an analysis yet."
+  ],
+  [
+   "Number of passengers per class",
+   "count",
+   "llm",
+   false,
+   "I could not map that question to an analysis yet."
+  ],
+  [
+   "Which deck had the most survivors?",
+   "llm",
+   "llm",
+   true,
+   "I could not map that question to an analysis yet."
+  ]
+ ],
+ "acc": 0.8666666666666667
+}

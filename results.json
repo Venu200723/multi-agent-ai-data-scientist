@@ -1,0 +1,632 @@
+{
+ "base_board": [
+  {
+   "model": "Random Forest",
+   "cv_f1": 0.777,
+   "cv_std": 0.0198,
+   "fit_seconds": 0.3013,
+   "accuracy": 0.8156,
+   "precision": 0.7903,
+   "recall": 0.7101,
+   "f1": 0.7481,
+   "roc_auc": 0.8451
+  },
+  {
+   "model": "Gradient Boosting",
+   "cv_f1": 0.7692,
+   "cv_std": 0.0325,
+   "fit_seconds": 0.2376,
+   "accuracy": 0.8045,
+   "precision": 0.7833,
+   "recall": 0.6812,
+   "f1": 0.7287,
+   "roc_auc": 0.8414
+  },
+  {
+   "model": "Logistic Regression",
+   "cv_f1": 0.7684,
+   "cv_std": 0.031,
+   "fit_seconds": 0.0145,
+   "accuracy": 0.8324,
+   "precision": 0.791,
+   "recall": 0.7681,
+   "f1": 0.7794,
+   "roc_auc": 0.8635
+  },
+  {
+   "model": "Decision Tree",
+   "cv_f1": 0.762,
+   "cv_std": 0.0162,
+   "fit_seconds": 0.0085,
+   "accuracy": 0.7765,
+   "precision": 0.7544,
+   "recall": 0.6232,
+   "f1": 0.6825,
+   "roc_auc": 0.8294
+  },
+  {
+   "model": "XGBoost",
+   "cv_f1": 0.7591,
+   "cv_std": 0.0266,
+   "fit_seconds": 0.1367,
+   "accuracy": 0.8101,
+   "precision": 0.7778,
+   "recall": 0.7101,
+   "f1": 0.7424,
+   "roc_auc": 0.8385
+  },
+  {
+   "model": "Support Vector Machine",
+   "cv_f1": 0.7509,
+   "cv_std": 0.0198,
+   "fit_seconds": 0.0455,
+   "accuracy": 0.8324,
+   "precision": 0.8095,
+   "recall": 0.7391,
+   "f1": 0.7727,
+   "roc_auc": 0.8437
+  },
+  {
+   "model": "K-Nearest Neighbors",
+   "cv_f1": 0.735,
+   "cv_std": 0.007,
+   "fit_seconds": 0.0076,
+   "accuracy": 0.7933,
+   "precision": 0.7353,
+   "recall": 0.7246,
+   "f1": 0.7299,
+   "roc_auc": 0.8379
+  }
+ ],
+ "base_time": 5.664402348999829,
+ "timings": [
+  {
+   "agent": "ingestion",
+   "event": "done",
+   "time": 1795682060.328,
+   "task": "ingest",
+   "seconds": 0.004
+  },
+  {
+   "agent": "cleaning",
+   "event": "done",
+   "time": 1795682060.343,
+   "task": "clean",
+   "seconds": 0.015
+  },
+  {
+   "agent": "eda",
+   "event": "done",
+   "time": 1795682060.688,
+   "task": "eda",
+   "seconds": 0.345
+  },
+  {
+   "agent": "features",
+   "event": "done",
+   "time": 1795682060.709,
+   "task": "features",
+   "seconds": 0.021
+  },
+  {
+   "agent": "ml",
+   "event": "done",
+   "time": 1795682065.537,
+   "task": "train",
+   "seconds": 4.828
+  },
+  {
+   "agent": "xai",
+   "event": "done",
+   "time": 1795682065.93,
+   "task": "explain",
+   "seconds": 0.392
+  },
+  {
+   "agent": "report",
+   "event": "done",
+   "time": 1795682065.936,
+   "task": "report",
+   "seconds": 0.006
+  },
+  {
+   "agent": "deploy",
+   "event": "done",
+   "time": 1795682065.988,
+   "task": "deploy",
+   "seconds": 0.052
+  }
+ ],
+ "tuned_board": [
+  {
+   "model": "Random Forest",
+   "cv_f1": 0.782,
+   "cv_std": 0.021,
+   "fit_seconds": 0.3952,
+   "accuracy": 0.8101,
+   "precision": 0.7778,
+   "recall": 0.7101,
+   "f1": 0.7424,
+   "roc_auc": 0.8482
+  },
+  {
+   "model": "XGBoost",
+   "cv_f1": 0.7818,
+   "cv_std": 0.0228,
+   "fit_seconds": 0.0729,
+   "accuracy": 0.7989,
+   "precision": 0.7619,
+   "recall": 0.6957,
+   "f1": 0.7273,
+   "roc_auc": 0.8387
+  },
+  {
+   "model": "Logistic Regression",
+   "cv_f1": 0.7695,
+   "cv_std": 0.0316,
+   "fit_seconds": 0.0144,
+   "accuracy": 0.8324,
+   "precision": 0.7826,
+   "recall": 0.7826,
+   "f1": 0.7826,
+   "roc_auc": 0.8681
+  },
+  {
+   "model": "Gradient Boosting",
+   "cv_f1": 0.7692,
+   "cv_std": 0.0325,
+   "fit_seconds": 0.2471,
+   "accuracy": 0.8045,
+   "precision": 0.7833,
+   "recall": 0.6812,
+   "f1": 0.7287,
+   "roc_auc": 0.8414
+  },
+  {
+   "model": "Decision Tree",
+   "cv_f1": 0.762,
+   "cv_std": 0.0162,
+   "fit_seconds": 0.0084,
+   "accuracy": 0.7765,
+   "precision": 0.7544,
+   "recall": 0.6232,
+   "f1": 0.6825,
+   "roc_auc": 0.8294
+  },
+  {
+   "model": "Support Vector Machine",
+   "cv_f1": 0.7509,
+   "cv_std": 0.0198,
+   "fit_seconds": 0.0458,
+   "accuracy": 0.8324,
+   "precision": 0.8095,
+   "recall": 0.7391,
+   "f1": 0.7727,
+   "roc_auc": 0.8437
+  },
+  {
+   "model": "K-Nearest Neighbors",
+   "cv_f1": 0.735,
+   "cv_std": 0.007,
+   "fit_seconds": 0.0075,
+   "accuracy": 0.7933,
+   "precision": 0.7353,
+   "recall": 0.7246,
+   "f1": 0.7299,
+   "roc_auc": 0.8379
+  }
+ ],
+ "tuned_time": 35.23105793900004,
+ "tuning_history": [
+  {
+   "loop": 0,
+   "model": "Random Forest",
+   "score": 0.777
+  },
+  {
+   "loop": 1,
+   "model": "XGBoost",
+   "score": 0.7818
+  },
+  {
+   "loop": 2,
+   "model": "Random Forest",
+   "score": 0.782
+  }
+ ],
+ "best": "Random Forest",
+ "clean_log": [
+  "removed 0 duplicate rows",
+  "PassengerId: integer identifier, dropped",
+  "Name: identifier/free text, kept for feature extraction",
+  "Cabin: 77% missing -> indicator HasCabin, dropped",
+  "Age: imputed 177 values with 28.0",
+  "Embarked: imputed 2 values with S"
+ ],
+ "features": {
+  "numeric": [
+   "Pclass",
+   "Age",
+   "SibSp",
+   "Parch",
+   "Fare",
+   "HasCabin",
+   "FamilySize",
+   "IsAlone",
+   "FarePerPerson",
+   "LogFare",
+   "LogFarePerPerson"
+  ],
+  "categorical": [
+   "Sex",
+   "Embarked",
+   "Title"
+  ],
+  "created": [
+   "Title",
+   "FamilySize",
+   "IsAlone",
+   "FarePerPerson",
+   "LogFare",
+   "LogFarePerPerson"
+  ],
+  "dropped": [
+   "Name",
+   "Ticket"
+  ],
+  "train_rows": 712,
+  "test_rows": 179
+ },
+ "eda": {
+  "top_correlations": {
+   "Pclass": -0.338,
+   "HasCabin": 0.317,
+   "Fare": 0.257,
+   "Parch": 0.082,
+   "Age": -0.065
+  },
+  "insights": [
+   "Survived rate is highest for Sex=female (74.2%) and lowest for Sex=male (18.9%)",
+   "Survived rate is highest for Embarked=C (55.4%) and lowest for Embarked=S (33.9%)",
+   "Pclass has correlation -0.34 with Survived",
+   "HasCabin has correlation +0.32 with Survived",
+   "Fare has correlation +0.26 with Survived"
+  ],
+  "charts": [
+   "artifacts/tuned/eda/hist_Pclass.png",
+   "artifacts/tuned/eda/hist_HasCabin.png",
+   "artifacts/tuned/eda/hist_Fare.png",
+   "artifacts/tuned/eda/hist_Parch.png"
+  ]
+ },
+ "explain": {
+  "global_importance": {
+   "Title_Mr": 0.0769,
+   "Sex_male": 0.0708,
+   "Sex_female": 0.064,
+   "HasCabin": 0.0342,
+   "Pclass": 0.0311,
+   "FarePerPerson": 0.0293,
+   "LogFarePerPerson": 0.0287,
+   "Fare": 0.0205,
+   "Age": 0.0197,
+   "LogFare": 0.0175
+  },
+  "local_explanations": [
+   {
+    "row": 565,
+    "reasons": [
+     "Title_Mr (-0.055)",
+     "Sex_male (-0.048)",
+     "Sex_female (-0.044)"
+    ]
+   },
+   {
+    "row": 160,
+    "reasons": [
+     "Title_Mr (-0.059)",
+     "Sex_male (-0.046)",
+     "Sex_female (-0.044)"
+    ]
+   },
+   {
+    "row": 553,
+    "reasons": [
+     "Title_Mr (-0.066)",
+     "Sex_male (-0.063)",
+     "Sex_female (-0.055)"
+    ]
+   }
+  ]
+ },
+ "ingest": {
+  "rows": 891,
+  "columns": 12,
+  "problem_type": "classification",
+  "dtypes": {
+   "int64": 5,
+   "str": 5,
+   "float64": 2
+  }
+ },
+ "norecipe_board": [
+  {
+   "model": "Gradient Boosting",
+   "cv_f1": 0.7678,
+   "cv_std": 0.0275,
+   "fit_seconds": 0.1791,
+   "accuracy": 0.7989,
+   "precision": 0.8,
+   "recall": 0.6377,
+   "f1": 0.7097,
+   "roc_auc": 0.8134
+  },
+  {
+   "model": "XGBoost",
+   "cv_f1": 0.7666,
+   "cv_std": 0.0312,
+   "fit_seconds": 0.103,
+   "accuracy": 0.7765,
+   "precision": 0.7377,
+   "recall": 0.6522,
+   "f1": 0.6923,
+   "roc_auc": 0.8022
+  },
+  {
+   "model": "Random Forest",
+   "cv_f1": 0.7537,
+   "cv_std": 0.0247,
+   "fit_seconds": 0.3001,
+   "accuracy": 0.7989,
+   "precision": 0.8113,
+   "recall": 0.6232,
+   "f1": 0.7049,
+   "roc_auc": 0.8374
+  },
+  {
+   "model": "Support Vector Machine",
+   "cv_f1": 0.7433,
+   "cv_std": 0.022,
+   "fit_seconds": 0.0437,
+   "accuracy": 0.8156,
+   "precision": 0.8,
+   "recall": 0.6957,
+   "f1": 0.7442,
+   "roc_auc": 0.8477
+  },
+  {
+   "model": "Logistic Regression",
+   "cv_f1": 0.7381,
+   "cv_std": 0.0301,
+   "fit_seconds": 0.0104,
+   "accuracy": 0.8045,
+   "precision": 0.7656,
+   "recall": 0.7101,
+   "f1": 0.7368,
+   "roc_auc": 0.8323
+  },
+  {
+   "model": "Decision Tree",
+   "cv_f1": 0.7324,
+   "cv_std": 0.025,
+   "fit_seconds": 0.008,
+   "accuracy": 0.7765,
+   "precision": 0.7164,
+   "recall": 0.6957,
+   "f1": 0.7059,
+   "roc_auc": 0.8146
+  },
+  {
+   "model": "K-Nearest Neighbors",
+   "cv_f1": 0.7301,
+   "cv_std": 0.0204,
+   "fit_seconds": 0.0078,
+   "accuracy": 0.7821,
+   "precision": 0.7344,
+   "recall": 0.6812,
+   "f1": 0.7068,
+   "roc_auc": 0.8295
+  }
+ ],
+ "bc_board": [
+  {
+   "model": "Logistic Regression",
+   "cv_f1": 0.9773,
+   "cv_std": 0.0128,
+   "fit_seconds": 0.0073,
+   "accuracy": 0.9825,
+   "precision": 0.9861,
+   "recall": 0.9861,
+   "f1": 0.9861,
+   "roc_auc": 0.9957
+  },
+  {
+   "model": "XGBoost",
+   "cv_f1": 0.9754,
+   "cv_std": 0.0141,
+   "fit_seconds": 0.1503,
+   "accuracy": 0.9561,
+   "precision": 0.9467,
+   "recall": 0.9861,
+   "f1": 0.966,
+   "roc_auc": 0.9944
+  },
+  {
+   "model": "Support Vector Machine",
+   "cv_f1": 0.972,
+   "cv_std": 0.0114,
+   "fit_seconds": 0.014,
+   "accuracy": 0.9825,
+   "precision": 0.9861,
+   "recall": 0.9861,
+   "f1": 0.9861,
+   "roc_auc": 0.996
+  },
+  {
+   "model": "Gradient Boosting",
+   "cv_f1": 0.9666,
+   "cv_std": 0.0101,
+   "fit_seconds": 0.6743,
+   "accuracy": 0.9561,
+   "precision": 0.9467,
+   "recall": 0.9861,
+   "f1": 0.966,
+   "roc_auc": 0.9907
+  },
+  {
+   "model": "K-Nearest Neighbors",
+   "cv_f1": 0.9655,
+   "cv_std": 0.0189,
+   "fit_seconds": 0.0064,
+   "accuracy": 0.9737,
+   "precision": 0.96,
+   "recall": 1.0,
+   "f1": 0.9796,
+   "roc_auc": 0.9927
+  },
+  {
+   "model": "Random Forest",
+   "cv_f1": 0.9649,
+   "cv_std": 0.0099,
+   "fit_seconds": 0.3756,
+   "accuracy": 0.9474,
+   "precision": 0.9583,
+   "recall": 0.9583,
+   "f1": 0.9583,
+   "roc_auc": 0.9921
+  },
+  {
+   "model": "Decision Tree",
+   "cv_f1": 0.9375,
+   "cv_std": 0.0131,
+   "fit_seconds": 0.0094,
+   "accuracy": 0.9211,
+   "precision": 0.9437,
+   "recall": 0.9306,
+   "f1": 0.9371,
+   "roc_auc": 0.9013
+  }
+ ],
+ "bc_time": 7.556747653999992,
+ "bc_best": "Logistic Regression",
+ "bc_imp": {
+  "worst texture": 0.9743,
+  "Logarea error": 0.7505,
+  "worst concave points": 0.7318,
+  "worst radius": 0.6488,
+  "worst area": 0.6347,
+  "worst symmetry": 0.5992,
+  "worst smoothness": 0.5834,
+  "worst concavity": 0.5783,
+  "mean concave points": 0.5322,
+  "worst perimeter": 0.5129
+ },
+ "diab_board": [
+  {
+   "model": "Ridge",
+   "cv_r2": 0.4808,
+   "cv_std": 0.0404,
+   "fit_seconds": 0.0058,
+   "mae": 42.812,
+   "rmse": 53.7775,
+   "r2": 0.4541
+  },
+  {
+   "model": "Linear Regression",
+   "cv_r2": 0.4804,
+   "cv_std": 0.0409,
+   "fit_seconds": 0.0051,
+   "mae": 42.7941,
+   "rmse": 53.8534,
+   "r2": 0.4526
+  },
+  {
+   "model": "Random Forest",
+   "cv_r2": 0.4142,
+   "cv_std": 0.0716,
+   "fit_seconds": 0.4278,
+   "mae": 44.752,
+   "rmse": 54.9213,
+   "r2": 0.4307
+  },
+  {
+   "model": "XGBoost",
+   "cv_r2": 0.4129,
+   "cv_std": 0.043,
+   "fit_seconds": 0.0465,
+   "mae": 43.8728,
+   "rmse": 54.1011,
+   "r2": 0.4476
+  },
+  {
+   "model": "Gradient Boosting",
+   "cv_r2": 0.3654,
+   "cv_std": 0.0585,
+   "fit_seconds": 0.0738,
+   "mae": 44.5194,
+   "rmse": 53.7307,
+   "r2": 0.4551
+  }
+ ],
+ "diab_time": 3.5961809980001362,
+ "diab_best": "Ridge",
+ "chat": [
+  {
+   "q": "How many passengers are in the data?",
+   "intent": "count",
+   "answer": "The cleaned dataset has 891 rows and 11 columns."
+  },
+  {
+   "q": "What is the survived rate by sex?",
+   "intent": "rate_by",
+   "answer": "Mean of Survived by Sex: female: 74.2%, male: 18.9%"
+  },
+  {
+   "q": "What is the survived rate by pclass?",
+   "intent": "rate_by",
+   "answer": "Mean of Survived by Pclass: 1: 63.0%, 2: 47.3%, 3: 24.2%"
+  },
+  {
+   "q": "Show the average of fare by pclass",
+   "intent": "group_mean",
+   "answer": "Mean of Fare by Pclass: 1: 84.155, 2: 20.662, 3: 13.676"
+  },
+  {
+   "q": "Which columns had missing values?",
+   "intent": "missing",
+   "answer": "Missing values in the raw data: Age=177, Cabin=687, Embarked=2"
+  },
+  {
+   "q": "Which model is best?",
+   "intent": "best_model",
+   "answer": "The best model is Random Forest with cross-validated score 0.782 and test F1 0.742."
+  },
+  {
+   "q": "Why do passengers survive? What are the important factors?",
+   "intent": "importance",
+   "answer": "The strongest drivers of the prediction are Title_Mr, Sex_male, Sex_female, HasCabin (mean |SHAP| ranking)."
+  },
+  {
+   "q": "What is the correlation with survival?",
+   "intent": "correlation",
+   "answer": "Top correlations with the target: {\"Pclass\": -0.338, \"HasCabin\": 0.317, \"Fare\": 0.257, \"Parch\": 0.082, \"Age\": -0.065}"
+  },
+  {
+   "q": "Plot a pie chart of ticket prices",
+   "intent": "llm",
+   "answer": "I could not map that question to an analysis yet."
+  }
+ ],
+ "cm": [
+  [
+   96,
+   14
+  ],
+  [
+   20,
+   49
+  ]
+ ],
+ "report": "              precision    recall  f1-score   support\n\nNot survived      0.828     0.873     0.850       110\n    Survived      0.778     0.710     0.742        69\n\n    accuracy                          0.810       179\n   macro avg      0.803     0.791     0.796       179\nweighted avg      0.808     0.810     0.808       179\n",
+ "latency_ms": 17.924597695000557
+}

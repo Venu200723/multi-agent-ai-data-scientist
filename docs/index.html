@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Agent Autonomous AI Data Scientist</title>
+  <meta name="description" content="Mini project at Takshashila University: a multi-agent machine learning architecture that cleans, models and explains tabular data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c2833;
+      --muted: #5d6d7e;
+      --navy: #0f2c59;
+      --navy-2: #1b4f72;
+      --gold: #c9a227;
+      --paper: #f7f4ee;
+      --card: #ffffff;
+      --line: #e6e1d6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    a { color: var(--navy-2); }
+    header {
+      background: linear-gradient(160deg, var(--navy) 0%, #16365c 60%, #1b4f72 100%);
+      color: #fff;
+      padding: 3.2rem 1.4rem 2.6rem;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .eyebrow {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      color: #e8d48b;
+      font-weight: 600;
+    }
+    header h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.2;
+      margin: 0.7rem 0 0.8rem;
+    }
+    header p.lede { margin: 0 0 1.4rem; max-width: 42rem; color: #e8eef4; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-gold { background: var(--gold); color: #1c1404; }
+    .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247,244,238,0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; gap: 1.1rem; padding: 0.7rem 1.4rem; overflow-x: auto; }
+    nav a { text-decoration: none; color: var(--navy); font-weight: 600; font-size: 0.92rem; white-space: nowrap; }
+    section { padding: 2.4rem 1.4rem; }
+    section h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      color: var(--navy);
+      font-size: 1.7rem;
+      margin: 0 0 0.8rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.15rem 1.2rem;
+      box-shadow: 0 1px 0 rgba(15,44,89,0.04);
+    }
+    .grid { display: grid; gap: 0.9rem; }
+    @media (min-width: 720px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .stat { font-size: 1.55rem; font-weight: 700; color: var(--navy); }
+    .stat span { display: block; font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+    figure { margin: 1rem 0 0; }
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.45rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.45rem 0.5rem; text-align: left; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.best { background: #f4ecd3; }
+    .agents { display: grid; gap: 0.55rem; }
+    @media (min-width: 720px) { .agents { grid-template-columns: 1fr 1fr; } }
+    .agents dt { font-weight: 700; color: var(--navy); }
+    .agents dd { margin: 0.15rem 0 0.5rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.6rem 1.4rem 2.4rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    ul.plain { padding-left: 1.15rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Takshashila University · Team 2 AI &amp; DS · Mini Project-I · U23CE3P34</div>
+      <h1>Multi-Agent Autonomous AI Data Scientist</h1>
+      <p class="lede">A multi-agent machine learning architecture that ingests a tabular dataset, cleans and profiles it, engineers features, trains and ranks models, explains the winner with SHAP, and answers questions about the data.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://github.com/Venu200723/multi-agent-ai-data-scientist">View the repository</a>
+        <a class="btn btn-ghost" href="https://multi-agent-ai-data-scientist.streamlit.app">Open the live app</a>
+      </div>
+    </div>
+  </header>
+  <nav>
+    <div class="wrap">
+      <a href="#overview">Overview</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#results">Results</a>
+      <a href="#team">Team</a>
+    </div>
+  </nav>
+
+  <section id="overview">
+    <div class="wrap">
+      <h2>Overview</h2>
+      <p>Data-science work is usually a chain of separate, loosely documented steps. This project assigns each step to a specialist agent that reads and writes a shared blackboard. An orchestrator plans the work as a directed acyclic graph, runs the agents in order, and can retune models when the best score falls short of a target.</p>
+      <div class="grid grid-3" style="margin-top:1.1rem">
+        <div class="card"><div class="stat">0.782<span>Best Titanic CV F1 (Random Forest, after tuning)</span></div></div>
+        <div class="card"><div class="stat">0.982<span>Breast-cancer test accuracy (Logistic Regression)</span></div></div>
+        <div class="card"><div class="stat">18 ms<span>Average prediction latency on the deployed Titanic model</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap">
+      <h2>Architecture</h2>
+      <p>Eight work agents form the pipeline. A ninth conversational agent answers questions after a run, using rule-based intents so the app works without a paid API key.</p>
+      <figure>
+        <img src="fig/block.png" alt="Block diagram of the multi-agent architecture, with an orchestrator coordinating specialist agents around a shared context.">
+        <figcaption>System block diagram — orchestrator, shared context, and specialist agents.</figcaption>
+      </figure>
+      <dl class="agents" style="margin-top:1.2rem">
+        <div><dt>Ingestion</dt><dd>Loads CSV, Excel, JSON or Parquet and validates the target column.</dd></div>
+        <div><dt>Cleaning</dt><dd>Removes duplicates, imputes missing values and flags identifiers — every action is logged.</dd></div>
+        <div><dt>EDA</dt><dd>Summary statistics, correlations, histograms and written insights.</dd></div>
+        <div><dt>Feature engineering</dt><dd>Applies validated recipes (Title, FamilySize, FarePerPerson on Titanic) and builds a scikit-learn preprocessor.</dd></div>
+        <div><dt>Machine learning</dt><dd>Trains and cross-validates a bank of models, with an optional hyper-parameter search loop.</dd></div>
+        <div><dt>Explainability</dt><dd>Global and local SHAP explanations of the winning model.</dd></div>
+        <div><dt>Report &amp; deployment</dt><dd>Writes an HTML report and serialises the winning pipeline to a versioned registry.</dd></div>
+        <div><dt>Conversation</dt><dd>Answers questions about counts, missing values, group rates, the best model and important features.</dd></div>
+      </dl>
+      <figure>
+        <img src="fig/flow.png" alt="Flowchart of the agent pipeline from ingest through deploy, including the optional tuning loop.">
+        <figcaption>Pipeline flow, including the optional auto-tuning feedback loop.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <h2>Results</h2>
+      <p>Numbers below come from <code>results.json</code> in the repository, produced by the same pipeline that ships with the source.</p>
+
+      <div class="card" style="margin-top:1rem; overflow-x:auto">
+        <h3 style="margin:0 0 0.6rem; color:var(--navy)">Titanic survival — base model leaderboard</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="num">CV F1</th>
+              <th class="num">Accuracy</th>
+              <th class="num">Precision</th>
+              <th class="num">Recall</th>
+              <th class="num">F1</th>
+              <th class="num">ROC-AUC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="best"><td>Random Forest</td><td class="num">0.777</td><td class="num">0.816</td><td class="num">0.790</td><td class="num">0.710</td><td class="num">0.748</td><td class="num">0.845</td></tr>
+            <tr><td>Gradient Boosting</td><td class="num">0.769</td><td class="num">0.804</td><td class="num">0.783</td><td class="num">0.681</td><td class="num">0.729</td><td class="num">0.841</td></tr>
+            <tr><td>Logistic Regression</td><td class="num">0.768</td><td class="num">0.832</td><td class="num">0.791</td><td class="num">0.768</td><td class="num">0.779</td><td class="num">0.864</td></tr>
+            <tr><td>Decision Tree</td><td class="num">0.762</td><td class="num">0.777</td><td class="num">0.754</td><td class="num">0.623</td><td class="num">0.683</td><td class="num">0.829</td></tr>
+            <tr><td>XGBoost</td><td class="num">0.759</td><td class="num">0.810</td><td class="num">0.778</td><td class="num">0.710</td><td class="num">0.742</td><td class="num">0.839</td></tr>
+            <tr><td>Support Vector Machine</td><td class="num">0.751</td><td class="num">0.832</td><td class="num">0.810</td><td class="num">0.739</td><td class="num">0.773</td><td class="num">0.844</td></tr>
+            <tr><td>K-Nearest Neighbors</td><td class="num">0.735</td><td class="num">0.793</td><td class="num">0.735</td><td class="num">0.725</td><td class="num">0.730</td><td class="num">0.838</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:0.8rem 0 0; color:var(--muted); font-size:0.92rem">After the auto-tuning loop the selected model is Random Forest with CV F1 <strong>0.782</strong>. Survival is highest for women (74.2%) and first-class passengers (63.0%). The strongest SHAP drivers are <code>Title_Mr</code>, <code>Sex_male</code>, <code>Sex_female</code> and <code>HasCabin</code>. The base run finished in 5.66 seconds.</p>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:1rem">
+        <figure class="card" style="margin:0">
+          <img src="fig/shapbar.png" alt="Bar chart of mean absolute SHAP values for the Titanic model.">
+          <figcaption>Global SHAP importance on Titanic.</figcaption>
+        </figure>
+        <figure class="card" style="margin:0">
+          <img src="fig/roc_cm.png" alt="ROC curve and confusion matrix for the selected Titanic classifier.">
+          <figcaption>ROC curve and confusion matrix for the selected Titanic model.</figcaption>
+        </figure>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:1rem">
+        <div class="card">
+          <h3 style="margin:0 0 0.4rem; color:var(--navy)">Breast cancer</h3>
+          <p style="margin:0 0 0.6rem; color:var(--muted)">Best model: <strong>Logistic Regression</strong> (7.56 s).</p>
+          <table>
+            <thead><tr><th>Model</th><th class="num">CV F1</th><th class="num">Accuracy</th><th class="num">ROC-AUC</th></tr></thead>
+            <tbody>
+              <tr class="best"><td>Logistic Regression</td><td class="num">0.977</td><td class="num">0.982</td><td class="num">0.996</td></tr>
+              <tr><td>XGBoost</td><td class="num">0.975</td><td class="num">0.956</td><td class="num">0.994</td></tr>
+              <tr><td>Support Vector Machine</td><td class="num">0.972</td><td class="num">0.982</td><td class="num">0.996</td></tr>
+              <tr><td>Gradient Boosting</td><td class="num">0.967</td><td class="num">0.956</td><td class="num">0.991</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 0.4rem; color:var(--navy)">Diabetes progression</h3>
+          <p style="margin:0 0 0.6rem; color:var(--muted)">Best model: <strong>Ridge</strong> (3.60 s). Test RMSE sits in a tight band around 53.7–54.9.</p>
+          <table>
+            <thead><tr><th>Model</th><th class="num">CV R²</th><th class="num">MAE</th><th class="num">RMSE</th></tr></thead>
+            <tbody>
+              <tr class="best"><td>Ridge</td><td class="num">0.481</td><td class="num">42.81</td><td class="num">53.78</td></tr>
+              <tr><td>Linear Regression</td><td class="num">0.480</td><td class="num">42.79</td><td class="num">53.85</td></tr>
+              <tr><td>Random Forest</td><td class="num">0.414</td><td class="num">44.75</td><td class="num">54.92</td></tr>
+              <tr><td>XGBoost</td><td class="num">0.413</td><td class="num">43.87</td><td class="num">54.10</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <h2>Team and guide</h2>
+      <div class="card">
+        <p style="margin-top:0"><strong>Guide:</strong> Dr. P.C. Sridevi · Takshashila University · B.Tech. Artificial Intelligence and Data Science (Team 2)</p>
+        <table>
+          <thead><tr><th>Name</th><th>Register number</th></tr></thead>
+          <tbody>
+            <tr><td>Venu Gopal</td><td>TU6241103111130</td></tr>
+            <tr><td>Sai Jayanth</td><td>TU6241103111033</td></tr>
+            <tr><td>V.V.N.S. Manikanta Saketh</td><td>TU6241103111161</td></tr>
+            <tr><td>Katakam Dinesh Reddy</td><td>TU6241103111069</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:1rem 0 0">
+          <a href="https://github.com/Venu200723/multi-agent-ai-data-scientist">github.com/Venu200723/multi-agent-ai-data-scientist</a>
+          ·
+          <a href="https://multi-agent-ai-data-scientist.streamlit.app">Live Streamlit app</a>
+        </p>
+        <p style="margin:0.5rem 0 0; color:var(--muted); font-size:0.9rem">The Streamlit app is deploy-ready from this repository (<code>app.py</code> on branch <code>main</code>). If the live URL is not yet serving, open it from <a href="https://share.streamlit.io">Streamlit Community Cloud</a> — free, and no credit card is required. Source is released under the MIT License.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Mini Project-I (U23CE3P34) · Takshashila University · 2026 · MIT License
+    </div>
+  </footer>
+</body>
+</html>

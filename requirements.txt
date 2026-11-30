@@ -1,0 +1,17 @@
+# Pinned to ranges that install cleanly on Python 3.11 (Streamlit Community Cloud)
+# and Python 3.12–3.13.
+streamlit>=1.32.0,<2
+pandas>=2.1.0,<3.1
+numpy>=1.26.0,<3
+scikit-learn>=1.4.0,<2
+matplotlib>=3.8.0,<4
+# 3.x Linux wheels pull nvidia-nccl (~200MB); 2.x is CPU-only and enough for this project
+xgboost>=2.0.0,<3
+shap>=0.45.0,<1
+joblib>=1.3.0
+fastapi>=0.110.0
+uvicorn>=0.27.0
+pydantic>=2.0.0
+python-multipart>=0.0.9
+openpyxl>=3.1.0
+httpx>=0.27.0
